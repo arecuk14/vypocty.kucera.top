@@ -1,0 +1,248 @@
+{
+  "version": 1,
+  "categories": [],
+  "calculators": [
+    {
+      "id": "tah-prutu",
+      "cat": "vlastni",
+      "title": "Tah kruhového prutu",
+      "sub": "Napětí v tahu, bezpečnost a prodloužení kruhové tyče",
+      "icon": "tension",
+      "norm": "",
+      "theory": "Normálové napětí v tahu σ = F / S. Bezpečnost k mezi kluzu k = Re / σ. Prodloužení podle Hookeova zákona Δl = F·L / (E·S).",
+      "notes": "",
+      "inputs": [
+        {
+          "type": "number",
+          "id": "F",
+          "label": "Osová síla",
+          "sym": "F",
+          "unit": "kN",
+          "value": 30,
+          "min": 0,
+          "group": "Zatížení"
+        },
+        {
+          "type": "number",
+          "id": "L",
+          "label": "Délka prutu",
+          "sym": "L",
+          "unit": "mm",
+          "value": 800,
+          "min": 0,
+          "group": "Zatížení"
+        },
+        {
+          "type": "number",
+          "id": "d",
+          "label": "Průměr prutu",
+          "sym": "d",
+          "unit": "mm",
+          "value": 20,
+          "min": 1,
+          "group": "Průřez a materiál"
+        },
+        {
+          "type": "material",
+          "id": "mat",
+          "label": "Materiál",
+          "value": "S235JR",
+          "group": "Průřez a materiál"
+        },
+        {
+          "type": "number",
+          "id": "kmin",
+          "label": "Požadovaná bezpečnost",
+          "sym": "k_min",
+          "unit": "–",
+          "value": 1.5,
+          "min": 1,
+          "group": "Průřez a materiál"
+        }
+      ],
+      "vars": [
+        {
+          "id": "S",
+          "label": "Plocha průřezu",
+          "sym": "S",
+          "unit": "mm²",
+          "expr": "pi * d^2 / 4",
+          "show": true
+        }
+      ],
+      "results": [
+        {
+          "id": "sigma",
+          "label": "Napětí v tahu",
+          "sym": "σ",
+          "unit": "MPa",
+          "expr": "F * 1000 / S",
+          "main": true
+        },
+        {
+          "id": "k",
+          "label": "Bezpečnost",
+          "sym": "k",
+          "unit": "–",
+          "expr": "mat.Re / sigma",
+          "main": true,
+          "digits": 2
+        },
+        {
+          "id": "dl",
+          "label": "Prodloužení",
+          "sym": "Δl",
+          "unit": "mm",
+          "expr": "F * 1000 * L / (mat.E * S)",
+          "digits": 4
+        }
+      ],
+      "checks": [
+        {
+          "label": "Pevnost v tahu (k ≥ k_min)",
+          "kind": "k",
+          "a": "k",
+          "b": "kmin",
+          "warn": 0.85
+        }
+      ],
+      "design": null,
+      "verdict": {},
+      "svg": "<svg viewBox=\"0 0 600 220\">\n  <rect class=\"pt pf\" x=\"120\" y=\"85\" width=\"{{=min(360, 200 + L/10)}}\" height=\"{{=min(60, 10 + d)}}\"/>\n  <line class=\"cl\" x1=\"100\" y1=\"{{=85 + min(60,10+d)/2}}\" x2=\"{{=140 + min(360,200+L/10)}}\" y2=\"{{=85 + min(60,10+d)/2}}\"/>\n  <text class=\"txf\" x=\"40\" y=\"80\">F = {{F}} kN</text>\n  <text class=\"txf\" x=\"{{=130 + min(360,200+L/10)}}\" y=\"80\">F</text>\n  <text class=\"dmt\" x=\"300\" y=\"190\" text-anchor=\"middle\">L = {{L}} mm ; d = {{d}} mm ; σ = {{sigma}} MPa</text>\n</svg>"
+    },
+    {
+      "id": "nosnik-ipe",
+      "cat": "vlastni",
+      "title": "Prostý nosník z IPE – návrh",
+      "sub": "Spojité zatížení, návrh profilu IPE z tabulky podle ohybového napětí a průhybu",
+      "icon": "beam",
+      "norm": "",
+      "theory": "Prostý nosník se spojitým zatížením q: M_max = q·L²/8, y_max = 5·q·L⁴/(384·E·I). V režimu Návrh se vybere nejmenší profil řady IPE splňující podmínku.",
+      "notes": "",
+      "inputs": [
+        {
+          "type": "number",
+          "id": "q",
+          "label": "Spojité zatížení",
+          "sym": "q",
+          "unit": "kN/m",
+          "value": 8,
+          "min": 0
+        },
+        {
+          "type": "number",
+          "id": "L",
+          "label": "Rozpětí",
+          "sym": "L",
+          "unit": "m",
+          "value": 4,
+          "min": 0.1
+        },
+        {
+          "type": "table",
+          "id": "prof",
+          "label": "Profil",
+          "source": "profile:IPE",
+          "value": "IPE 200"
+        },
+        {
+          "type": "material",
+          "id": "mat",
+          "label": "Materiál",
+          "value": "S235JR"
+        },
+        {
+          "type": "number",
+          "id": "kmin",
+          "label": "Požadovaná bezpečnost",
+          "sym": "k_min",
+          "unit": "–",
+          "value": 1.5,
+          "min": 1
+        },
+        {
+          "type": "number",
+          "id": "yr",
+          "label": "Dovolený průhyb L/…",
+          "sym": "L/y",
+          "unit": "–",
+          "value": 300,
+          "min": 1
+        }
+      ],
+      "vars": [
+        {
+          "id": "M",
+          "label": "Max. ohybový moment",
+          "sym": "M_max",
+          "unit": "N·mm",
+          "expr": "q * (L*1000)^2 / 8"
+        },
+        {
+          "id": "yD",
+          "label": "Dovolený průhyb",
+          "sym": "y_D",
+          "unit": "mm",
+          "expr": "L * 1000 / yr",
+          "show": true
+        }
+      ],
+      "results": [
+        {
+          "id": "sigma",
+          "label": "Ohybové napětí",
+          "sym": "σ_o",
+          "unit": "MPa",
+          "expr": "M / prof.Wy",
+          "main": true
+        },
+        {
+          "id": "k",
+          "label": "Bezpečnost",
+          "sym": "k",
+          "unit": "–",
+          "expr": "mat.Re / sigma",
+          "digits": 2,
+          "main": true
+        },
+        {
+          "id": "y",
+          "label": "Průhyb uprostřed",
+          "sym": "y_max",
+          "unit": "mm",
+          "expr": "5 * q * (L*1000)^4 / (384 * mat.E * prof.Iy)",
+          "digits": 3,
+          "main": true
+        },
+        {
+          "id": "m",
+          "label": "Hmotnost nosníku",
+          "sym": "m",
+          "unit": "kg",
+          "expr": "prof.m * L"
+        }
+      ],
+      "checks": [
+        {
+          "label": "Pevnost v ohybu",
+          "kind": "k",
+          "a": "k",
+          "b": "kmin"
+        },
+        {
+          "label": "Průhyb",
+          "kind": "util",
+          "a": "y",
+          "b": "yD",
+          "unit": "mm"
+        }
+      ],
+      "design": {
+        "input": "prof",
+        "cond": "k >= kmin && y <= yD"
+      },
+      "verdict": {},
+      "svg": "<svg viewBox=\"0 0 600 200\">\n  <rect class=\"pt pf\" x=\"60\" y=\"90\" width=\"480\" height=\"12\"/>\n  <polygon class=\"pt sup\" points=\"60,102 48,122 72,122\"/>\n  <polygon class=\"pt sup\" points=\"540,102 528,122 552,122\"/>\n  <line class=\"fc\" x1=\"60\" y1=\"60\" x2=\"540\" y2=\"60\"/>\n  <text class=\"txf\" x=\"300\" y=\"50\" text-anchor=\"middle\">q = {{q}} kN/m</text>\n  <text class=\"dmt\" x=\"300\" y=\"150\" text-anchor=\"middle\">L = {{L}} m ; {{prof.name}} ; y = {{y|2}} mm</text>\n</svg>"
+    }
+  ]
+}

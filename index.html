@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Strojařské výpočty | vypocty.kucera.top</title>
+  <meta name="description" content="Strojírenský výpočetní portál: svary, nosníky, šrouby, pera, pružiny, ozubení, ložiska, tolerance ISO 286, tabulky ČSN / EN / ISO / DIN, převody jednotek a výpočtové zprávy.">
+  <meta name="theme-color" content="#0b6bcb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%230b6bcb' stroke-width='5' stroke-dasharray='4 2.3'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%230b6bcb'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <script>
+    try { var t = localStorage.getItem('sk:theme'); if (t) document.documentElement.dataset.theme = JSON.parse(t); } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <a class="brand" href="#/" title="Přehled výpočtů">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="4 2.3"/><circle cx="16" cy="16" r="4" fill="currentColor"/></svg>
+      <span><b>Strojařské výpočty</b><small>vypocty.kucera.top</small></span>
+    </a>
+    <nav class="top-nav">
+      <a href="#/">▦ Přehled výpočtů</a>
+      <a href="#/k/tabulky">Tabulky a normy</a>
+      <a href="#/k/tolerance">Tolerance ISO</a>
+      <a href="#/k/jednotky">Převody jednotek</a>
+    </nav>
+    <div class="top-act">
+      <button class="btn sm admin-btn" id="adminBtn" title="Admin režim – správa dat a tvorba výpočtů">⚙ Admin</button>
+      <button class="icon-btn" id="themeBtn" title="Přepnout světlý / tmavý CAD režim" aria-label="Přepnout motiv">◐</button>
+    </div>
+  </header>
+
+  <aside class="side" id="side">
+    <div class="search-box">
+      <input id="search" type="search" placeholder="Filtrovat menu…" autocomplete="off" aria-label="Filtrovat výpočty">
+    </div>
+    <nav id="nav" class="nav"></nav>
+    <div class="side-foot">ČSN · EN · ISO · DIN<br>Výpočty jsou orientační.</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <main class="app-main" id="main">
+    <div id="view"><noscript><p style="padding:2rem">Pro funkci portálu je nutné povolit JavaScript.</p></noscript></div>
+    <footer class="foot">© vypocty.kucera.top · Strojírenský výpočetní portál · hodnoty ověřte v platných normách a katalozích výrobců</footer>
+  </main>
+
+  <!-- jádro -->
+  <script src="js/core/data.js?v=4"></script>
+  <script src="js/data/materials-lib.js?v=4"></script>
+  <script src="js/data/profiles-lib.js?v=4"></script>
+  <script src="js/data/standards-lib.js?v=4"></script>
+  <script src="js/data/iso286.js?v=4"></script>
+  <script src="js/core/core.js?v=4"></script>
+  <script src="js/core/icons.js?v=4"></script>
+  <script src="js/core/expr.js?v=4"></script>
+  <script src="js/core/i18n.js?v=4"></script>
+  <script src="js/core/i18n-terms.js?v=4"></script>
+  <script src="js/core/i18n-terms-2.js?v=4"></script>
+  <script src="js/core/i18n-terms-3.js?v=4"></script>
+  <script src="js/core/i18n-terms-4.js?v=4"></script>
+  <script src="js/core/store.js?v=4"></script>
+  <script src="js/core/custom.js?v=4"></script>
+  <script src="js/core/report.js?v=4"></script>
+  <!-- výpočty -->
+  <script src="js/calculators/namahani.js?v=4"></script>
+  <script src="js/calculators/prurezy.js?v=4"></script>
+  <script src="js/calculators/krut.js?v=4"></script>
+  <script src="js/calculators/vzper.js?v=4"></script>
+  <script src="js/calculators/nosniky.js?v=4"></script>
+  <script src="js/calculators/sily.js?v=4"></script>
+  <script src="js/calculators/pevnost-dalsi.js?v=4"></script>
+  <script src="js/calculators/svary.js?v=4"></script>
+  <script src="js/calculators/cepy-svary.js?v=4"></script>
+  <script src="js/calculators/sroub.js?v=4"></script>
+  <script src="js/calculators/pero.js?v=4"></script>
+  <script src="js/calculators/spoje-dalsi.js?v=4"></script>
+  <script src="js/calculators/pruzina.js?v=4"></script>
+  <script src="js/calculators/pruziny-dalsi.js?v=4"></script>
+  <script src="js/calculators/ozubeni.js?v=4"></script>
+  <script src="js/calculators/retez.js?v=4"></script>
+  <script src="js/calculators/remen.js?v=4"></script>
+  <script src="js/calculators/lozisko.js?v=4"></script>
+  <script src="js/calculators/prevody-dalsi.js?v=4"></script>
+  <script src="js/calculators/plechy.js?v=4"></script>
+  <script src="js/calculators/tolerance.js?v=4"></script>
+  <script src="js/calculators/prevodniky.js?v=4"></script>
+  <script src="js/calculators/jednotky.js?v=4"></script>
+  <!-- knihovna tabulek -->
+  <script src="js/library/library.js?v=4"></script>
+  <!-- admin -->
+  <script src="js/admin/admin.js?v=4"></script>
+  <script src="js/admin/materials.js?v=4"></script>
+  <script src="js/admin/tables.js?v=4"></script>
+  <script src="js/admin/builder.js?v=4"></script>
+  <!-- aplikace -->
+  <script src="js/core/app.js?v=4"></script>
+</body>
+</html>
